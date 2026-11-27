@@ -2,6 +2,8 @@
 
 A full-stack URL shortener built with **FastAPI**, **Async SQLAlchemy**, **PostgreSQL**, and **React + TypeScript + Tailwind CSS**, containerized with **Docker** and automated with **GitHub Actions CI/CD**.
 
+**Live App:** [https://delightful-sand-030d4c000.8.azurestaticapps.net](https://delightful-sand-030d4c000.8.azurestaticapps.net)
+
 ---
 
 ## Highlights
