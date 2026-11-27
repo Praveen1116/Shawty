@@ -4,15 +4,15 @@ services:
     container_name: shawty_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: shawty_app
-      POSTGRES_PASSWORD: shawty@pk
-      POSTGRES_DB: shawty
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-shawty}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shawty_app -d shawty"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-shawty}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -24,7 +24,7 @@ services:
     container_name: shawty_backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://shawty_app:shawty%40pk@db:5432/shawty
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://postgres:postgres@db:5432/shawty}
     ports:
       - "8000:8000"
     depends_on:

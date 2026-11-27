@@ -160,9 +160,10 @@ Response (`201 Created`):
 
 ### Option 1: Docker Compose (Recommended)
 
-Runs PostgreSQL 16, FastAPI (with automatic Alembic migrations), and the Nginx-served React frontend in one command:
+Copy `.env.example` to `.env` in the repository root and set your PostgreSQL credentials, then run PostgreSQL 16, FastAPI (with automatic Alembic migrations), and the Nginx-served React frontend in one command:
 
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
 
@@ -171,7 +172,7 @@ Services will be available at:
 - **Backend API & Swagger Docs**: `http://localhost:8000` / `http://localhost:8000/docs`
 - **PostgreSQL**: `localhost:5432`
 
-> **Note:** Replace the default local database credentials in `docker-compose.yml` with secure secrets before deploying outside local environments.
+> **Note:** `docker-compose.yml` reads `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, and `DOCKER_DATABASE_URL` from `.env` (falling back to local development defaults when unset).
 
 ---
 
